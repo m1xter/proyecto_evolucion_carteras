@@ -68,6 +68,7 @@ Tras **cualquier** operación evolutiva (cruce o mutación) se aplica `normalize
 - Diversidad poblacional por generación.
 - Métricas finales de riesgo/retorno y comparación contra la cartera equiponderada (1/N).
 - Todos los parámetros del GA son editables y la simulación se puede re-ejecutar en caliente.
+- Botón de modo claro/oscuro: respeta la preferencia del sistema en la primera visita y guarda la elección en `localStorage`.
 
 ## Uso local
 

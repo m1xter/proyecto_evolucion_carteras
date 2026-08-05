@@ -17,24 +17,35 @@ import {
   ZAxis,
 } from "recharts";
 import { GenerationStat } from "@/lib/ga";
-
-const AXIS = { stroke: "#94a3b8", fontSize: 12 };
-const TOOLTIP_STYLE = {
-  backgroundColor: "#0f172a",
-  border: "1px solid #334155",
-  borderRadius: 8,
-  color: "#e2e8f0",
-  fontSize: 12,
-};
+import { useTheme } from "@/components/theme";
 
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
 
+/** Colores de ejes, grilla y tooltip según el tema activo. */
+function useChartTheme() {
+  const { theme } = useTheme();
+  const dark = theme === "dark";
+  return {
+    axis: { stroke: dark ? "#94a3b8" : "#64748b", fontSize: 12 },
+    grid: dark ? "#1e293b" : "#e2e8f0",
+    cloud: dark ? "#334155" : "#cbd5e1",
+    tooltip: {
+      backgroundColor: dark ? "#0f172a" : "#ffffff",
+      border: `1px solid ${dark ? "#334155" : "#cbd5e1"}`,
+      borderRadius: 8,
+      color: dark ? "#e2e8f0" : "#0f172a",
+      fontSize: 12,
+    },
+  };
+}
+
 export function ConvergenceChart({ history }: { history: GenerationStat[] }) {
+  const { axis: AXIS, grid, tooltip: TOOLTIP_STYLE } = useChartTheme();
   const data = history.filter((_, i) => i % Math.max(1, Math.floor(history.length / 250)) === 0);
   return (
     <ResponsiveContainer width="100%" height={280}>
       <LineChart data={data} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+        <CartesianGrid strokeDasharray="3 3" stroke={grid} />
         <XAxis dataKey="generation" tick={AXIS} label={undefined} />
         <YAxis tick={AXIS} domain={["auto", "auto"]} tickFormatter={(v) => v.toFixed(2)} />
         <Tooltip
@@ -65,11 +76,12 @@ export function ConvergenceChart({ history }: { history: GenerationStat[] }) {
 }
 
 export function DiversityChart({ history }: { history: GenerationStat[] }) {
+  const { axis: AXIS, grid, tooltip: TOOLTIP_STYLE } = useChartTheme();
   const data = history.filter((_, i) => i % Math.max(1, Math.floor(history.length / 250)) === 0);
   return (
     <ResponsiveContainer width="100%" height={220}>
       <LineChart data={data} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+        <CartesianGrid strokeDasharray="3 3" stroke={grid} />
         <XAxis dataKey="generation" tick={AXIS} />
         <YAxis tick={AXIS} tickFormatter={(v) => v.toFixed(3)} />
         <Tooltip
@@ -97,6 +109,9 @@ export function AllocationChart({
   tickers: string[];
   weights: number[];
 }) {
+  const { theme } = useTheme();
+  const { axis: AXIS, grid, tooltip: TOOLTIP_STYLE } = useChartTheme();
+  const barColor = theme === "dark" ? "#22d3ee" : "#0891b2";
   const data = tickers
     .map((ticker, i) => ({ ticker, weight: weights[i] }))
     .filter((d) => d.weight > 0.0005)
@@ -104,13 +119,13 @@ export function AllocationChart({
   return (
     <ResponsiveContainer width="100%" height={Math.max(260, data.length * 24)}>
       <BarChart data={data} layout="vertical" margin={{ top: 8, right: 32, bottom: 8, left: 8 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" horizontal={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke={grid} horizontal={false} />
         <XAxis type="number" tick={AXIS} tickFormatter={pct} />
         <YAxis type="category" dataKey="ticker" tick={AXIS} width={60} />
         <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(value: number) => pct(value)} />
         <Bar dataKey="weight" name="Asignación" radius={[0, 4, 4, 0]}>
           {data.map((entry) => (
-            <Cell key={entry.ticker} fill="#22d3ee" />
+            <Cell key={entry.ticker} fill={barColor} />
           ))}
         </Bar>
       </BarChart>
@@ -134,6 +149,7 @@ export function FrontierChart({
   tangent: FrontierPoint;
   riskFreeRate: number;
 }) {
+  const { axis: AXIS, grid, cloud: cloudColor, tooltip: TOOLTIP_STYLE } = useChartTheme();
   const maxVol = Math.max(tangent.volatility, ...cloud.map((p) => p.volatility)) * 1.1;
   const slope = (tangent.return - riskFreeRate) / tangent.volatility;
   const cml = [
@@ -143,7 +159,7 @@ export function FrontierChart({
   return (
     <ResponsiveContainer width="100%" height={340}>
       <ScatterChart margin={{ top: 8, right: 16, bottom: 16, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+        <CartesianGrid strokeDasharray="3 3" stroke={grid} />
         <XAxis
           type="number"
           dataKey="volatility"
@@ -160,8 +176,8 @@ export function FrontierChart({
           cursor={{ strokeDasharray: "3 3" }}
         />
         <Legend wrapperStyle={{ fontSize: 12 }} />
-        <Scatter name="Carteras aleatorias" data={cloud} fill="#334155" />
-        <Scatter name="Activos individuales" data={assets} fill="#facc15" />
+        <Scatter name="Carteras aleatorias" data={cloud} fill={cloudColor} />
+        <Scatter name="Activos individuales" data={assets} fill="#eab308" />
         <Scatter name="Línea de mercado de capitales" data={cml} fill="#f97316" line shape="cross" />
         <Scatter name="Portafolio tangente (GA)" data={[tangent]} fill="#22c55e" shape="star" />
       </ScatterChart>

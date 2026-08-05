@@ -27,7 +27,7 @@ const pct = (value: number) => `${(value * 100).toFixed(2)}%`;
 
 function Metric({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-800/70 dark:shadow-none">
       <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-slate-900 dark:text-slate-100">{value}</p>
       {hint ? <p className="mt-1 text-xs text-slate-500">{hint}</p> : null}
@@ -45,7 +45,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/40 dark:shadow-none">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
       <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
       {description ? (
         <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">{description}</p>
@@ -80,7 +80,7 @@ function NumberField({
         min={min}
         max={max}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+        className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
       />
     </label>
   );
@@ -340,7 +340,7 @@ export default function Dashboard() {
             <Panel title="Pesos del portafolio tangente">
               <div className="max-h-[320px] overflow-auto">
                 <table className="w-full text-sm">
-                  <thead className="sticky top-0 bg-white text-left text-xs uppercase text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+                  <thead className="sticky top-0 bg-white text-left text-xs uppercase text-slate-500 dark:bg-slate-900 dark:text-slate-300">
                     <tr>
                       <th className="px-3 py-2">Activo</th>
                       <th className="px-3 py-2 text-right">Peso</th>

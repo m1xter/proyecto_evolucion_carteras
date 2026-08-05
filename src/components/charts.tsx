@@ -28,7 +28,7 @@ function useChartTheme() {
   return {
     axis: { stroke: dark ? "#94a3b8" : "#64748b", fontSize: 12 },
     grid: dark ? "#1e293b" : "#e2e8f0",
-    cloud: dark ? "#334155" : "#cbd5e1",
+    cloud: dark ? "#475569" : "#94a3b8",
     tooltip: {
       backgroundColor: dark ? "#0f172a" : "#ffffff",
       border: `1px solid ${dark ? "#334155" : "#cbd5e1"}`,
